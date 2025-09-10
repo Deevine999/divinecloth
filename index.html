@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divine Clothing Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-indigo-600 text-white px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold">Divine Clothing</h1>
+    <button id="cartBtn" class="relative">
+      🛒
+      <span id="cartCount" class="absolute -top-2 -right-2 bg-red-600 text-xs rounded-full px-1">0</span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="bg-indigo-100 py-16 text-center">
+    <h2 class="text-4xl font-bold text-indigo-700">Fashion That Speaks</h2>
+    <p class="mt-4 text-lg">Trendy. Comfortable. Affordable.</p>
+    <button class="mt-6 px-6 py-3 bg-indigo-600 text-white rounded-lg shadow hover:bg-indigo-700">
+      Shop Now 👇
+    </button>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">Our Products</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8">
+
+      <!-- Product 1 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/baggy jeans 3.jpeg" alt="Baggy Jeans" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Jeans</h3>
+        <p class="text-gray-600">₦25,000</p>
+        <button onclick="addToCart('Baggy Jeans', 25000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/jots 1.avif" alt="Jorts" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Jorts</h3>
+        <p class="text-gray-600">₦30,000</p>
+        <button onclick="addToCart('Jorts', 30000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 1.avif" alt="Baggy Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Shirt</h3>
+        <p class="text-gray-600">₦20,000</p>
+        <button onclick="addToCart('Baggy Shirt', 20000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 2.avif" alt="Baggy Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Shirt</h3>
+        <p class="text-gray-600">₦15,000</p>
+        <button onclick="addToCart('Baggy Shirt', 15000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/baggy jeans 2.jpeg" alt="Baggy Jeans" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Jeans</h3>
+        <p class="text-gray-600">₦18,000</p>
+        <button onclick="addToCart('Baggy Jeans', 18000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/jots 2.avif" alt="Short Jeans" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Short Jeans</h3>
+        <p class="text-gray-600">₦18,000</p>
+        <button onclick="addToCart('Short Jeans', 18000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 3.avif" alt="Baggy Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Shirt</h3>
+        <p class="text-gray-600">₦20,000</p>
+        <button onclick="addToCart('Baggy Shirt', 20000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 4.avif" alt="Baggy t Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy t Shirt</h3>
+        <p class="text-gray-600">₦15,000</p>
+        <button onclick="addToCart('Baggy t Shirt', 15000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/baggy jeans 5.avif" alt="Baggy Jeans" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Jeans</h3>
+        <p class="text-gray-600">₦30,000</p>
+        <button onclick="addToCart('Baggy Jeans', 30000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 5.avif" alt="Baggy Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Shirt</h3>
+        <p class="text-gray-600">₦18,000</p>
+        <button onclick="addToCart('Baggy Shirt', 18000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/baggy jeans 1.jpeg" alt="Baggy Jeans" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Baggy Jeans</h3>
+        <p class="text-gray-600">₦16,000</p>
+        <button onclick="addToCart('Baggy Jeans', 16000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product bg-white rounded-xl shadow p-4 text-center">
+        <img src="./cloths/shirt 7.jpeg" alt="Plane Baggy Shirt" class="mx-auto rounded-lg h-48 w-full object-cover" />
+        <h3 class="mt-4 font-semibold">Plane Baggy Shirt</h3>
+        <p class="text-gray-600">₦10,000</p>
+        <button onclick="addToCart('Plane Baggy Shirt', 10000)" class="mt-3 px-4 py-2 bg-indigo-600 text-white rounded-lg">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div id="cartSidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg transform translate-x-full transition-transform p-6 overflow-y-auto">
+    <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+    <ul id="cartItems" class="space-y-2"></ul>
+    <p class="mt-4 font-semibold">Total: ₦<span id="cartTotal">0</span></p>
+    <button id="checkoutBtn" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Checkout</button>
+    <button onclick="clearCart()" class="mt-2 w-full bg-red-500 text-white py-2 rounded-lg">Clear Cart</button>
+    <button onclick="toggleCart()" class="mt-2 w-full bg-gray-300 py-2 rounded-lg">Close</button>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white w-full max-w-xl rounded-2xl p-6 relative">
+      <button class="absolute top-3 right-3 text-gray-500" onclick="closeCheckout()">✕</button>
+      <h3 class="text-xl font-bold mb-4">Checkout</h3>
+
+      <form id="checkoutForm" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input id="fullName" class="border rounded-lg px-3 py-2" placeholder="Full Name" required>
+          <input id="email" type="email" class="border rounded-lg px-3 py-2" placeholder="Email" required>
+          <input id="phone" class="border rounded-lg px-3 py-2 md:col-span-2" placeholder="Phone (e.g., 080...)" required>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-2">Delivery</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2"><input type="radio" name="delivery" value="pickup" checked> Pickup</label>
+            <label class="flex items-center gap-2"><input type="radio" name="delivery" value="delivery"> Delivery</label>
+          </div>
+        </div>
+
+        <div id="addressWrap" class="hidden">
+          <textarea id="address" class="border rounded-lg w-full px-3 py-2" placeholder="Delivery address"></textarea>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-2">Payment</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2"><input type="radio" name="payment" value="cod" checked> Pay on Delivery</label>
+            <label class="flex items-center gap-2"><input type="radio" name="payment" value="paystack"> Pay Online (Paystack)</label>
+          </div>
+        </div>
+
+        <div class="border-t pt-4">
+          <h4 class="font-semibold mb-2">Order Summary</h4>
+          <ul id="summaryItems" class="space-y-1 max-h-32 overflow-y-auto"></ul>
+          <div class="flex justify-between mt-2"><span>Subtotal</span><span id="summarySubtotal">₦0</span></div>
+          <div class="flex justify-between"><span>Delivery</span><span id="summaryDelivery">₦0</span></div>
+          <div class="flex justify-between font-bold text-lg mt-1"><span>Total</span><span id="summaryTotal">₦0</span></div>
+        </div>
+
+        <button id="placeOrderBtn" type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-indigo-600 text-white text-center py-6">
+    <p>&copy; 2025 Divine Clothing. All rights reserved.</p>
+  </footer>
+
+  <!-- Paystack SDK -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <!-- JavaScript -->
+  <script>
+    // ---------- CONFIG ----------
+    const DELIVERY_FEE = 2000; // ₦2,000 for delivery. Set to 0 for free delivery/pickup only
+    const BUSINESS_WHATSAPP = "2348154009240"; // replace with your phone in international format (no +). Eg: 23480xxxxxxx
+    const PAYSTACK_PUBLIC_KEY = "pk_test_24b0f898a2ec5720abeec4d8c52ca779a472881c"; // <-- REPLACE with your Paystack public key
+
+    // ---------- CART STATE ----------
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      saveCart();
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveCart();
+      updateCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      updateCart();
+    }
+
+    function formatNaira(n) {
+      return "₦" + Number(n).toLocaleString();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+      const cartCount = document.getElementById("cartCount");
+
+      cartItems.innerHTML = "";
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        subtotal += item.price;
+        cartItems.innerHTML += `
+          <li class="flex justify-between items-center">
+            <span class="text-sm">${item.name}</span>
+            <span class="text-sm">${formatNaira(item.price)}</span>
+            <button onclick="removeFromCart(${index})" class="text-red-600">x</button>
+          </li>`;
+      });
+
+      cartTotal.innerText = subtotal.toLocaleString();
+      cartCount.innerText = cart.length;
+    }
+
+    function toggleCart() {
+      document.getElementById("cartSidebar").classList.toggle("translate-x-full");
+    }
+
+    document.getElementById("cartBtn").addEventListener("click", toggleCart);
+
+    // ---------- CHECKOUT ----------
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const checkoutModal = document.getElementById("checkoutModal");
+    const addressWrap = document.getElementById("addressWrap");
+    const summaryItems = document.getElementById("summaryItems");
+    const summarySubtotal = document.getElementById("summarySubtotal");
+    const summaryDelivery = document.getElementById("summaryDelivery");
+    const summaryTotal = document.getElementById("summaryTotal");
+
+    function openCheckout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+      }
+      fillSummary();
+      checkoutModal.classList.remove("hidden");
+      checkoutModal.classList.add("flex");
+    }
+
+    function closeCheckout() {
+      checkoutModal.classList.add("hidden");
+      checkoutModal.classList.remove("flex");
+    }
+
+    function getSubtotal() {
+      return cart.reduce((sum, it) => sum + it.price, 0);
+    }
+
+    function getSelectedDelivery() {
+      return document.querySelector('input[name="delivery"]:checked').value;
+    }
+
+    function getDeliveryFee() {
+      return getSelectedDelivery() === "delivery" ? DELIVERY_FEE : 0;
+    }
+
+    function fillSummary() {
+      // Items
+      summaryItems.innerHTML = cart
+        .map(it => `<li class="flex justify-between text-sm"><span>${it.name}</span><span>${formatNaira(it.price)}</span></li>`)
+        .join("");
+
+      const subtotal = getSubtotal();
+      const delivery = getDeliveryFee();
+      const total = subtotal + delivery;
+
+      summarySubtotal.textContent = formatNaira(subtotal);
+      summaryDelivery.textContent = formatNaira(delivery);
+      summaryTotal.textContent = formatNaira(total);
+    }
+
+    // Show address box only if "Delivery" selected
+    document.querySelectorAll('input[name="delivery"]').forEach(r => {
+      r.addEventListener("change", () => {
+        const isDelivery = getSelectedDelivery() === "delivery";
+        addressWrap.classList.toggle("hidden", !isDelivery);
+        fillSummary();
+      });
+    });
+
+    // Open checkout
+    checkoutBtn.addEventListener("click", openCheckout);
+
+    // Submit order
+    document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const payment = document.querySelector('input[name="payment"]:checked').value;
+      const isDelivery = getSelectedDelivery() === "delivery";
+      const address = document.getElementById("address").value.trim();
+
+      if (!fullName || !email || !phone) {
+        alert("Please fill in your name, email and phone.");
+        return;
+      }
+      if (isDelivery && !address) {
+        alert("Please enter your delivery address.");
+        return;
+      }
+
+      const subtotal = getSubtotal();
+      const deliveryFee = getDeliveryFee();
+      const total = subtotal + deliveryFee;
+
+      if (payment === "cod") {
+        // Pay on Delivery
+        alert("Order placed! You will pay on delivery.");
+        // Optional: send order via WhatsApp to the business number
+        const message = encodeURIComponent(
+          `New Order - Divine Clothing
+Name: ${fullName}
+Email: ${email}
+Phone: ${phone}
+Delivery: ${isDelivery ? "Delivery" : "Pickup"}
+Address: ${isDelivery ? address : "N/A"}
+Items:
+${cart.map(it => `- ${it.name} (${formatNaira(it.price)})`).join("\n")}
+Subtotal: ${formatNaira(subtotal)}
+Delivery: ${formatNaira(deliveryFee)}
+Total: ${formatNaira(total)}`
+        );
+        if (BUSINESS_WHATSAPP) {
+          window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${message}`, "_blank");
+        }
+        clearCart();
+        closeCheckout();
+        toggleCart(); // close cart panel if open
+      } else {
+        // Pay with Paystack
+        if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY.includes("your_public_key")) {
+          alert("Set your Paystack public key in the code before accepting online payments.");
+          return;
+        }
+        payWithPaystack({ fullName, email, phone, address: isDelivery ? address : "Pickup", total });
+      }
+    });
+
+    function payWithPaystack({ fullName, email, phone, address, total }) {
+      const handler = PaystackPop.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email,
+        amount: total * 100, // convert to kobo
+        currency: "NGN",
+        ref: "DIVINE-" + Date.now(),
+        metadata: {
+          custom_fields: [
+            { display_name: "Customer", variable_name: "customer_name", value: fullName },
+            { display_name: "Phone", variable_name: "phone", value: phone },
+            { display_name: "Address", variable_name: "address", value: address },
+          ],
+        },
+        callback: function (response) {
+          // Payment success
+          alert("Payment successful! Ref: " + response.reference);
+          clearCart();
+          closeCheckout();
+          toggleCart();
+        },
+        onClose: function () {
+          alert("Payment window closed.");
+        }
+      });
+      handler.openIframe();
+    }
+
+    // Init on load
+    updateCart();
+  </script>
+</body>
+</html>
